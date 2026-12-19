@@ -25,7 +25,7 @@ const app = new App({
         }
     });
 
-    app.message('stelle', async ({ message, client, logger }) => {
+    app.message('<!subteam^S0AR2JXBS3H>', async ({ message, client, logger }) => {
     if (
         message.subtype === undefined ||
         message.subtype === 'bot_message' ||
