@@ -85,6 +85,32 @@ const app = new App({
     }
     });
 
+    app.action("send_thread_action", async ({ ack, body, client, respond}) => {
+        await ack();
+
+        try {
+            await respond({ delete_original: true });
+
+            if (!body.channel?.id) {
+                throw new Error('No channel to post thread message to');
+            }
+
+            await client.chat.postMessage({ channel: body.channel.id, text: `:threadparrot:` })
+        } catch (error) {
+            console.error(error);
+        }
+    });
+
+    app.action("cancel_thread_action", async ({ ack, respond}) => {
+        await ack();
+
+        try {
+            await respond({ delete_original: true });
+        } catch (error) {
+            console.error(error);
+        }
+    });
+
     await app.start(process.env.PORT || 3000);
 
     app.logger.info('Your Slack bot is running!');
