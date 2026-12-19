@@ -40,7 +40,7 @@ const app = new App({
                 await client.chat.postEphemeral({
                 channel: message.channel,
                 user: message.user,
-                text: 'hey!! do you want to send a message for people to thread on?',
+                text: 'hey stelle!! do you want to send a message for people to thread on?',
                 blocks: [
                     {
                     type: 'section',
